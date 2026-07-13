@@ -1,0 +1,20 @@
+# Render.com へデプロイする場合の設定例
+# Render ダッシュボードで「New +」→「Blueprint」→ このリポジトリを指定すると、
+# 以下の設定でWebサービスが自動作成されます。
+# ANTHROPIC_API_KEY は写真自動判定を使う場合のみダッシュボードの
+# Environment 画面から手動で設定してください（このファイルには秘密情報を書かないこと）。
+
+services:
+  - type: web
+    name: pipe-inventory
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT app:app
+    disk:
+      name: pipe-inventory-data
+      mountPath: /app/instance
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
